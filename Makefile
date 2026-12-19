@@ -30,4 +30,4 @@ local-web:
 	@src="$$(go env GOROOT)/lib/wasm/wasm_exec.js"; [ -f "$$src" ] || src="$$(go env GOROOT)/misc/wasm/wasm_exec.js"; \
 	install -m 644 "$$src" html/wasm_exec.js
 	@echo "Serving on http://localhost:8080 (Ctrl+C to stop)"
-	python3 -m http.server 8080 -d html
+	python3 local/dev_server.py 8080 html

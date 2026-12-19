@@ -7,7 +7,9 @@
         <script>
             window.onload = () => {
                 const go = new Go();
-                WebAssembly.instantiateStreaming(fetch("canon-defense.wasm"), go.importObject).then(result => {
+                // no-cache: always ask the server if the game changed (cheap "not modified" answer when it didn't),
+                // so a normal reload is enough to get a new version, also on Safari.
+                WebAssembly.instantiateStreaming(fetch("canon-defense.wasm", {cache: "no-cache"}), go.importObject).then(result => {
                     go.run(result.instance);
                 });
             }

@@ -84,10 +84,11 @@ jobs:
       run: |
         ls -lah
         pwd
-        aws s3 cp html/index.html s3://${{ secrets.AWS_S3_BUCKET_NAME }}/
-        aws s3 cp html/main.html s3://${{ secrets.AWS_S3_BUCKET_NAME }}/
-        aws s3 cp ${{needs.build-go-project.outputs.artifact-name}} s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ --content-type application/wasm
-        aws s3 cp ${{needs.build-go-project.outputs.wasm-exec-name}} s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ --content-type application/javascript
+        # no-cache: browsers keep the files but check with the server on every load, so new versions show up on a normal reload
+        aws s3 cp html/index.html s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ --cache-control no-cache
+        aws s3 cp html/main.html s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ --cache-control no-cache
+        aws s3 cp ${{needs.build-go-project.outputs.artifact-name}} s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ --content-type application/wasm --cache-control no-cache
+        aws s3 cp ${{needs.build-go-project.outputs.wasm-exec-name}} s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ --content-type application/javascript --cache-control no-cache
     - name: Invalidate cache so CF stops serving old non existent versions
       shell: bash
       run: |
