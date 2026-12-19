@@ -24,6 +24,9 @@ local-build-wasm:
 # Build the wasm with the local Go toolchain (no docker) and serve it on http://localhost:8080
 local-web:
 	GOOS=js GOARCH=wasm go build -o html/canon-defense.wasm ./ebiten
-	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" html/ 2>/dev/null || cp "$$(go env GOROOT)/misc/wasm/wasm_exec.js" html/
+	@# Go >= 1.24 keeps wasm_exec.js in lib/wasm, older versions in misc/wasm.
+	@# install (not cp) so the copy is writable: the Go toolchain files are read-only.
+	@src="$$(go env GOROOT)/lib/wasm/wasm_exec.js"; [ -f "$$src" ] || src="$$(go env GOROOT)/misc/wasm/wasm_exec.js"; \
+	install -m 644 "$$src" html/wasm_exec.js
 	@echo "Serving on http://localhost:8080 (Ctrl+C to stop)"
 	python3 -m http.server 8080 -d html

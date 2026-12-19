@@ -2,6 +2,7 @@ package main
 
 import (
 	"canon-tower-defense/ebiten/constants"
+	"canon-tower-defense/ebiten/ebiten_sound"
 	"canon-tower-defense/ebiten/states"
 	"canon-tower-defense/ebiten/states/presentation_state"
 	"canon-tower-defense/ebiten/states/state_factory"
@@ -20,6 +21,7 @@ type EbitenGame struct {
 
 func NewGame() EbitenGame {
 	constants.GlobalContext.Session = session.NewSession(game.TotalLevels)
+	ebiten_sound.Load()
 
 	factory := state_factory.CanonTowerDefenseStaticStateFactory{}
 

@@ -1,6 +1,7 @@
 package ebiten_monster
 
 import (
+	"canon-tower-defense/ebiten/ebiten_sound"
 	"canon-tower-defense/ebiten/ebiten_sprite"
 	"github.com/hajimehoshi/ebiten/v2"
 )
@@ -21,8 +22,7 @@ func NewMonsterDeadState(context *EbitenMonster) *MonsterDeadState {
 		0.1)
 	context.sprite = &sprite
 
-	context.soundEffects.Dead.Rewind()
-	context.soundEffects.Dead.Play()
+	ebiten_sound.Play(context.soundEffects.Dead)
 
 	return &MonsterDeadState{
 		context: context,

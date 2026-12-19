@@ -1,7 +1,6 @@
 package game_over_state
 
 import (
-	"canon-tower-defense/ebiten/assets"
 	"canon-tower-defense/ebiten/constants"
 	"canon-tower-defense/ebiten/ebiten_sound"
 	"canon-tower-defense/ebiten/states"
@@ -19,8 +18,7 @@ type GameOverState struct {
 }
 
 func NewGameOverState(ebitenMonsterTeam *ebiten_monster.EbitenMonsterTeam) *GameOverState {
-	goSound := ebiten_sound.MustNewPlayer(assets.GameOverSound)
-	goSound.Play()
+	ebiten_sound.Play(ebiten_sound.GameOver)
 	return &GameOverState{
 		ebitenMonsterTeam: ebitenMonsterTeam,
 	}

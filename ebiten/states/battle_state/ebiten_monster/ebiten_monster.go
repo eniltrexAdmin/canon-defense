@@ -1,12 +1,12 @@
 package ebiten_monster
 
 import (
+	"canon-tower-defense/ebiten/ebiten_sound"
 	"canon-tower-defense/ebiten/ebiten_sprite"
 	"canon-tower-defense/ebiten/states/battle_state/ebiten_canon"
 	"canon-tower-defense/game"
 	"fmt"
 	"github.com/hajimehoshi/ebiten/v2"
-	"github.com/hajimehoshi/ebiten/v2/audio"
 )
 
 type EbitenMonsterHitEvent struct {
@@ -22,8 +22,8 @@ type EbitenMonsterAnimationsSprites struct {
 }
 
 type EbitenMonsterSoundEffects struct {
-	Hit  *audio.Player
-	Dead *audio.Player
+	Hit  ebiten_sound.Sound
+	Dead ebiten_sound.Sound
 }
 
 type EbitenMonsterState interface {

@@ -16,32 +16,11 @@ import (
 func LoadMonsterSounds(m *game.Monster) EbitenMonsterSoundEffects {
 	switch m.Name {
 	case data.AncientDragon:
-		return ancientDragonSounds()
+		return EbitenMonsterSoundEffects{Hit: ebiten_sound.MonsterHit, Dead: ebiten_sound.BossDie}
 	case data.FrostGiant:
-		return iceMonsterSounds()
+		return EbitenMonsterSoundEffects{Hit: ebiten_sound.MonsterHit, Dead: ebiten_sound.IceMonsterDie}
 	default:
-		return genericMonsterSounds()
-	}
-}
-
-func iceMonsterSounds() EbitenMonsterSoundEffects {
-	return EbitenMonsterSoundEffects{
-		Hit:  ebiten_sound.MustNewPlayer(assets.MonsterHitSound),
-		Dead: ebiten_sound.MustNewPlayer(assets.IceMonsterDeath),
-	}
-}
-
-func ancientDragonSounds() EbitenMonsterSoundEffects {
-	return EbitenMonsterSoundEffects{
-		Hit:  ebiten_sound.MustNewPlayer(assets.MonsterHitSound),
-		Dead: ebiten_sound.MustNewPlayer(assets.BossDieSound),
-	}
-}
-
-func genericMonsterSounds() EbitenMonsterSoundEffects {
-	return EbitenMonsterSoundEffects{
-		Hit:  ebiten_sound.MustNewPlayer(assets.MonsterHitSound),
-		Dead: ebiten_sound.MustNewPlayer(assets.MonsterDieSound),
+		return EbitenMonsterSoundEffects{Hit: ebiten_sound.MonsterHit, Dead: ebiten_sound.MonsterDie}
 	}
 }
 

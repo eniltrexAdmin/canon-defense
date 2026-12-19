@@ -1,6 +1,7 @@
 package ebiten_monster
 
 import (
+	"canon-tower-defense/ebiten/ebiten_sound"
 	"canon-tower-defense/ebiten/ebiten_sprite"
 	"canon-tower-defense/ebiten/states/battle_state/ebiten_canon"
 	"github.com/hajimehoshi/ebiten/v2"
@@ -24,8 +25,7 @@ func NewMonsterHitState(
 	context.sprite = &sprite
 	context.lifeLine.SetCurrentLife(int(context.monster.HealthPoints))
 
-	context.soundEffects.Hit.Rewind()
-	context.soundEffects.Hit.Play()
+	ebiten_sound.Play(context.soundEffects.Hit)
 
 	return &MonsterHitState{
 		context:       context,
