@@ -10,6 +10,8 @@ func (lg HardcodedLevelGenerator) Generate(level int) (
 	game.MonsterTeam,
 ) {
 	switch level {
+	case 13:
+		return Level13()
 	case 12:
 		return Level12()
 	case 11:

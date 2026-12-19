@@ -12,7 +12,9 @@ import (
 	"fmt"
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/ebitenutil"
+	"github.com/hajimehoshi/ebiten/v2/text"
 	"github.com/hajimehoshi/ebiten/v2/vector"
+	"golang.org/x/image/font/basicfont"
 	"image/color"
 )
 
@@ -94,7 +96,19 @@ func (s *BattleState) Draw(screen *ebiten.Image) {
 	DrawGameOverLine(screen)
 	s.ebitenCanonDeck.Draw(screen)
 	s.ebitenMonsterTeam.Draw(screen)
-	ebitenutil.DebugPrint(screen, fmt.Sprintf("TPS: %0.2f", ebiten.ActualTPS()))
+	ebitenutil.DebugPrint(screen, fmt.Sprintf("TPS: %0.2f\nbuild: %s", ebiten.ActualTPS(), constants.BuildStamp))
+	s.drawLevelNumber(screen)
+}
+
+func (s *BattleState) drawLevelNumber(screen *ebiten.Image) {
+	const scale = 1.5
+	label := fmt.Sprintf("LEVEL %d", s.game.GetLeveL())
+	textWidth := float64(text.BoundString(basicfont.Face7x13, label).Dx()) * scale
+
+	op := &ebiten.DrawImageOptions{}
+	op.GeoM.Scale(scale, scale)
+	op.GeoM.Translate((constants.ScreenWidth-textWidth)/2, constants.ScreenHeight-25)
+	text.DrawWithOptions(screen, label, basicfont.Face7x13, op)
 }
 
 func DrawGameOverLine(screen *ebiten.Image) {

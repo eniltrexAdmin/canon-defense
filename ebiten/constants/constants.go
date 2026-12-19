@@ -17,3 +17,7 @@ type GameContext struct {
 var GlobalContext = &GameContext{}
 
 var AudioContext = audio.NewContext(44100)
+
+// BuildStamp is set at build time with:
+// -ldflags "-X canon-tower-defense/ebiten/constants.BuildStamp=..."
+var BuildStamp = "dev"

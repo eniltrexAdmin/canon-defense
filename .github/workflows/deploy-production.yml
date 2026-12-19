@@ -37,7 +37,7 @@ jobs:
         run: go mod download
 
       - name: Build Go WASM executable
-        run: env GOOS=js GOARCH=wasm go build -o canon-defense.wasm ./ebiten
+        run: env GOOS=js GOARCH=wasm go build -ldflags "-X canon-tower-defense/ebiten/constants.BuildStamp=$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}" -o canon-defense.wasm ./ebiten
 
       - name: Fetch wasm_exec.js
         run: cp $(go env GOROOT)/misc/wasm/wasm_exec.js ./wasm_exec.js
