@@ -20,3 +20,10 @@ local-build-wasm:
 	docker cp game-builder-container:/app/canon-defense.wasm html/
 	docker cp game-builder-container:/usr/local/go/misc/wasm/wasm_exec.js html/
 	docker rm -f game-builder-container
+
+# Build the wasm with the local Go toolchain (no docker) and serve it on http://localhost:8080
+local-web:
+	GOOS=js GOARCH=wasm go build -o html/canon-defense.wasm ./ebiten
+	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" html/ 2>/dev/null || cp "$$(go env GOROOT)/misc/wasm/wasm_exec.js" html/
+	@echo "Serving on http://localhost:8080 (Ctrl+C to stop)"
+	python3 -m http.server 8080 -d html
