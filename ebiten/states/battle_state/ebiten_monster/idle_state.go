@@ -27,14 +27,18 @@ func (m *MonsterIdleState) draw(screen *ebiten.Image) {
 func (m *MonsterIdleState) update() {
 	m.context.sprite.Update()
 	for _, bullet := range m.context.bulletsInField {
-		if ebiten_sprite.Collision(m.context.sprite, bullet.BulletSprite) {
-
-			m.context.hitTrigger(EbitenMonsterHitEvent{
-				Canon:   &bullet.Canon.Canon,
-				Monster: m.context.monster,
-			})
-
+		if !ebiten_sprite.Collision(m.context.sprite, bullet.BulletSprite) {
+			continue
+		}
+		hit := m.context.hitTrigger(EbitenMonsterHitEvent{
+			Canon:   &bullet.Canon.Canon,
+			Monster: m.context.monster,
+		})
+		// only show the hit (animation + sound) when the game counted it,
+		// e.g. a monster peeking above the board is touched by the bullet sprite but takes no damage.
+		if hit {
 			m.context.setState(NewMonsterHitState(m.context, bullet))
+			return
 		}
 	}
 }

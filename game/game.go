@@ -79,10 +79,12 @@ func (g *CanonTDGame) MoveCannon(origin, destination int) {
 	g.playerTurn = false
 }
 
-func (g *CanonTDGame) HitMonster(c *Canon, m *Monster) {
+// HitMonster returns whether the hit counted (see Monster.Hit).
+func (g *CanonTDGame) HitMonster(c *Canon, m *Monster) bool {
 	debug.Printf("about to damage %d to monster with life %d on turn %d", c.Damage, m.HealthPoints, g.CurrentTurn())
-	m.Hit(c, g.CurrentTurn())
+	hit := m.Hit(c, g.CurrentTurn())
 	g.printBattleGround()
+	return hit
 }
 
 func (g *CanonTDGame) MonstersCharge() {

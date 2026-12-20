@@ -39,11 +39,11 @@ type EbitenMonster struct {
 	animationsSprites EbitenMonsterAnimationsSprites
 	soundEffects      EbitenMonsterSoundEffects
 	lifeLine          *LifeLine
-	bulletsInField    []*ebiten_canon.EbitenCanonBullet // not convinced if it should be here or only idle state
-	hitTrigger        func(event EbitenMonsterHitEvent)
+	bulletsInField    []*ebiten_canon.EbitenCanonBullet      // not convinced if it should be here or only idle state
+	hitTrigger        func(event EbitenMonsterHitEvent) bool // returns whether the game counted the hit
 }
 
-func NewEbitenMonster(monster *game.Monster, posX, posY float64, HitTrigger func(event EbitenMonsterHitEvent)) *EbitenMonster {
+func NewEbitenMonster(monster *game.Monster, posX, posY float64, HitTrigger func(event EbitenMonsterHitEvent) bool) *EbitenMonster {
 
 	coordinate := ebiten_sprite.ScreenCoordinate{X: posX, Y: posY}
 

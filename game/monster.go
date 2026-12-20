@@ -49,14 +49,16 @@ func (m *Monster) IsAlive() bool {
 	return m.HealthPoints > 0
 }
 
-func (m *Monster) Hit(c *Canon, turn Turn) {
-	if m.CurrentVisibleRow == NoVisibleRow {
+// Hit applies the canon damage and reports whether the monster was really hit.
+// A monster that is not on the visible board yet, or was already hit this turn, takes no damage.
+func (m *Monster) Hit(c *Canon, turn Turn) bool {
+	if m.CurrentVisibleRow < 0 {
 		debug.Printf("hitting not visible monster? name: %s, column: %d, row %d", m.Name, m.CurrentVisibleRow, m.CurrentRow)
-		return
+		return false
 	}
 
 	if _, exists := m.hitHistory[turn]; exists {
-		return
+		return false
 	}
 	// TODO I would like to check the column.
 	m.HealthPoints -= c.Damage
@@ -64,6 +66,7 @@ func (m *Monster) Hit(c *Canon, turn Turn) {
 		Damage: c.Damage,
 		Turn:   turn,
 	}
+	return true
 }
 
 type MonsterHit struct {

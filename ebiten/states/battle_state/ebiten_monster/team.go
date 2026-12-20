@@ -16,8 +16,8 @@ type EbitenMonsterTeam struct {
 }
 
 func NewEbitenMonsterTeam(g *game.CanonTDGame) EbitenMonsterTeam {
-	f := func(event EbitenMonsterHitEvent) {
-		g.HitMonster(event.Canon, event.Monster)
+	f := func(event EbitenMonsterHitEvent) bool {
+		return g.HitMonster(event.Canon, event.Monster)
 	}
 
 	availableWidth := constants.ScreenWidth / int(g.MonsterTeam.Battleground.Columns)
