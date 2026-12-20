@@ -1,11 +1,11 @@
 package ebiten_monster
 
 import (
+	"canon-tower-defense/debug"
 	"canon-tower-defense/ebiten/constants"
 	"canon-tower-defense/ebiten/states/battle_state/ebiten_background"
 	"canon-tower-defense/ebiten/states/battle_state/ebiten_canon"
 	"canon-tower-defense/game"
-	"fmt"
 	"github.com/hajimehoshi/ebiten/v2"
 )
 
@@ -31,7 +31,7 @@ func NewEbitenMonsterTeam(g *game.CanonTDGame) EbitenMonsterTeam {
 	tileSCenterPointY := float64(centerYSpace)
 
 	for _, mig := range g.MonsterTeam.Monsters {
-		println(fmt.Printf("adding monster in %d\n", mig.CurrentVisibleRow))
+		debug.Printf("adding monster in %d", mig.CurrentVisibleRow)
 
 		posX := float64(availableWidth*int(mig.CurrentColumn)) + tileCenterPointX
 		posY := float64(availableHeight*int(mig.CurrentVisibleRow)) + tileSCenterPointY

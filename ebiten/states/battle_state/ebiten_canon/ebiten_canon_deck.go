@@ -1,10 +1,10 @@
 package ebiten_canon
 
 import (
+	"canon-tower-defense/debug"
 	"canon-tower-defense/ebiten/constants"
 	"canon-tower-defense/ebiten/ebiten_sprite"
 	"canon-tower-defense/game"
-	"fmt"
 	"github.com/hajimehoshi/ebiten/v2"
 )
 
@@ -56,7 +56,7 @@ func canonMapFromGame(gcd game.CanonDeck) map[int]*ebitenCanon {
 	for formationPlacement := 0; formationPlacement < gcd.CanonCapacity(); formationPlacement++ {
 		canon := gcd.Canons[game.BattleGroundColumn(formationPlacement)]
 		if canon != nil {
-			println(fmt.Sprintf("Setting cannon to position %d", formationPlacement))
+			debug.Printf("Setting cannon to position %d", formationPlacement)
 			ec := newEbitenCanon(
 				*canon,
 				formationPlacement,
@@ -66,7 +66,7 @@ func canonMapFromGame(gcd game.CanonDeck) map[int]*ebitenCanon {
 			)
 			cs[formationPlacement] = &ec
 		} else {
-			println(fmt.Sprintf("No cannon to position %d", formationPlacement))
+			debug.Printf("No cannon to position %d", formationPlacement)
 		}
 	}
 	return cs

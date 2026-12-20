@@ -1,8 +1,8 @@
 package game
 
 import (
+	"canon-tower-defense/debug"
 	"errors"
-	"fmt"
 	"time"
 )
 
@@ -43,7 +43,7 @@ type CanonDeployed struct {
 }
 
 func (cd *CanonDeck) MoveCanon(origin, destination BattleGroundColumn) (CanonMoved, error) {
-	println(fmt.Sprintf("Moving cannon from %d to %d", origin, destination))
+	debug.Printf("Moving cannon from %d to %d", origin, destination)
 	if origin == destination {
 		return CanonMoved{}, nil
 	}

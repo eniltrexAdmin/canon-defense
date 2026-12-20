@@ -1,7 +1,7 @@
 package states
 
 import (
-	"fmt"
+	"canon-tower-defense/debug"
 	"github.com/hajimehoshi/ebiten/v2"
 )
 
@@ -73,9 +73,12 @@ func (s *StateStack) Clear() {
 }
 
 func (s *StateStack) Debug() {
-	println("Debug:---")
-	for position, state := range s.states {
-		fmt.Printf("Pos: %d: %s\n", position, state.Debug())
+	if !debug.Enabled {
+		return
 	}
-	println("====")
+	debug.Printf("Debug:---")
+	for position, state := range s.states {
+		debug.Printf("Pos: %d: %s", position, state.Debug())
+	}
+	debug.Printf("====")
 }

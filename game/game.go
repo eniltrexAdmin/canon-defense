@@ -1,7 +1,7 @@
 package game
 
 import (
-	"fmt"
+	"canon-tower-defense/debug"
 )
 
 type CanonBuilder struct{}
@@ -53,7 +53,7 @@ func (e DomainEvent) OccurredOn() string {
 }
 
 func (g *CanonTDGame) CurrentTurn() Turn {
-	println(fmt.Printf("Turns: %+v\n", g.Turns))
+	debug.Printf("Turns: %+v", g.Turns)
 	return Turn(len(g.Turns))
 }
 
@@ -80,7 +80,7 @@ func (g *CanonTDGame) MoveCannon(origin, destination int) {
 }
 
 func (g *CanonTDGame) HitMonster(c *Canon, m *Monster) {
-	println(fmt.Sprintf("about to damage %d to monster with life %d on turn %d", c.Damage, m.HealthPoints, g.CurrentTurn()))
+	debug.Printf("about to damage %d to monster with life %d on turn %d", c.Damage, m.HealthPoints, g.CurrentTurn())
 	m.Hit(c, g.CurrentTurn())
 	g.printBattleGround()
 }
@@ -95,7 +95,7 @@ func (g *CanonTDGame) MonstersCharge() {
 
 func (g *CanonTDGame) printBattleGround() {
 	for _, monster := range g.MonsterTeam.Monsters {
-		println(fmt.Sprintf("one Monster with max life %d and current life: %d", monster.MaxLife, monster.HealthPoints))
+		debug.Printf("one Monster with max life %d and current life: %d", monster.MaxLife, monster.HealthPoints)
 	}
 }
 

@@ -1,7 +1,7 @@
 package game
 
 import (
-	"fmt"
+	"canon-tower-defense/debug"
 )
 
 type BattlegroundMovement uint8
@@ -51,7 +51,7 @@ func (m *Monster) IsAlive() bool {
 
 func (m *Monster) Hit(c *Canon, turn Turn) {
 	if m.CurrentVisibleRow == NoVisibleRow {
-		println(fmt.Sprintf("hitting not visible monster? name: %s, column: %d, row %d", m.Name, m.CurrentVisibleRow, m.CurrentRow))
+		debug.Printf("hitting not visible monster? name: %s, column: %d, row %d", m.Name, m.CurrentVisibleRow, m.CurrentRow)
 		return
 	}
 
@@ -74,7 +74,7 @@ type MonsterHit struct {
 func (m *Monster) Move(bg Battleground) {
 	m.CurrentRow = m.CurrentRow - BattleGroundRow(m.RowMovement)
 	m.CurrentVisibleRow = ToVisibleRow(bg.VisibleRows, m.CurrentRow)
-	println(fmt.Sprintf("monster is in column: %d", m.CurrentColumn))
+	debug.Printf("monster is in column: %d", m.CurrentColumn)
 	m.CurrentColumn = m.lateralMovement.nextColumnPlacement(*m, bg)
-	println(fmt.Sprintf("monster moved to column: %d", m.CurrentColumn))
+	debug.Printf("monster moved to column: %d", m.CurrentColumn)
 }

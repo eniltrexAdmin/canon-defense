@@ -383,7 +383,7 @@ func Level13() (
 	game.CanonDeck,
 	game.MonsterTeam,
 ) {
-	bg := game.NewBattleGround(5, 18, 7)
+	bg := game.NewBattleGround(5, 26, 7)
 	cd := game.NewCanonDeck(bg)
 	mt := game.NewMonsterTeam(bg)
 
@@ -396,15 +396,15 @@ func Level13() (
 	mt.AddMonster(4, 4, LizardFolkTemplate())
 
 	// frost giants: one in front, three behind in the middle columns
-	mt.AddMonster(9, 2, FrostGianTemplate())
-	mt.AddMonster(10, 1, FrostGianTemplate())
-	mt.AddMonster(10, 2, FrostGianTemplate())
-	mt.AddMonster(10, 3, FrostGianTemplate())
+	mt.AddMonster(13, 2, FrostGianTemplate())
+	mt.AddMonster(14, 1, FrostGianTemplate())
+	mt.AddMonster(14, 2, FrostGianTemplate())
+	mt.AddMonster(14, 3, FrostGianTemplate())
 
 	// dragons at the end: left, middle and right
-	mt.AddMonster(15, 0, DragonTemplate())
-	mt.AddMonster(15, 2, DragonTemplate())
-	mt.AddMonster(15, 4, DragonTemplate())
+	mt.AddMonster(23, 0, DragonTemplate())
+	mt.AddMonster(23, 2, DragonTemplate())
+	mt.AddMonster(23, 4, DragonTemplate())
 
 	return bg, cd, mt
 }

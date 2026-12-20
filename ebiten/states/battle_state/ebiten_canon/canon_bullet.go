@@ -1,9 +1,9 @@
 package ebiten_canon
 
 import (
+	"canon-tower-defense/debug"
 	"canon-tower-defense/ebiten/ebiten_sprite"
 	"github.com/hajimehoshi/ebiten/v2"
-	"log"
 	"math"
 )
 
@@ -24,7 +24,7 @@ func NewBullet(canon *ebitenCanon, bulletImage *ebiten.Image, speed float64, pos
 
 	tx, ty := op.GeoM.Element(0, 2), op.GeoM.Element(1, 2)
 
-	log.Printf("Transformed Top-Left X: %f, Y: %f", tx, ty)
+	debug.Printf("Transformed Top-Left X: %f, Y: %f", tx, ty)
 
 	sprite := ebiten_sprite.NewEbitenSprite(
 		tx-float64(imgHeight),

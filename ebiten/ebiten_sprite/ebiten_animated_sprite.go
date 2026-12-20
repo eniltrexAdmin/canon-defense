@@ -1,11 +1,11 @@
 package ebiten_sprite
 
 import (
+	"canon-tower-defense/debug"
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/vector"
 	"image"
 	"image/color"
-	"log"
 	"math"
 )
 
@@ -82,7 +82,7 @@ func getTotalFrames(image *ebiten.Image, subImageWidth int) int {
 	}
 
 	if imgWidth%subImageWidth != 0 {
-		log.Printf("Warning: Image width %d is not an exact multiple of subImageWidth %d. "+
+		debug.Printf("Warning: Image width %d is not an exact multiple of subImageWidth %d. "+
 			"Frames may not cover the entire image.", imgWidth, subImageWidth)
 	}
 	return imgWidth / subImageWidth

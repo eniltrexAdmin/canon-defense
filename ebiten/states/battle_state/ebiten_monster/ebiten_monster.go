@@ -1,11 +1,11 @@
 package ebiten_monster
 
 import (
+	"canon-tower-defense/debug"
 	"canon-tower-defense/ebiten/ebiten_sound"
 	"canon-tower-defense/ebiten/ebiten_sprite"
 	"canon-tower-defense/ebiten/states/battle_state/ebiten_canon"
 	"canon-tower-defense/game"
-	"fmt"
 	"github.com/hajimehoshi/ebiten/v2"
 )
 
@@ -63,7 +63,7 @@ func NewEbitenMonster(monster *game.Monster, posX, posY float64, HitTrigger func
 }
 
 func (e *EbitenMonster) setState(state EbitenMonsterState) {
-	println(fmt.Sprintf("RTransitioning to : %s", state.stateName()))
+	debug.Printf("Transitioning to : %s", state.stateName())
 	e.state = state
 }
 
@@ -95,6 +95,6 @@ func (e *EbitenMonster) ReachedGameOver() bool {
 	if !e.monster.IsAlive() {
 		return false
 	}
-	println(fmt.Sprintf("row is : %d", e.monster.CurrentRow))
+	debug.Printf("row is : %d", e.monster.CurrentRow)
 	return e.monster.CurrentRow < 0
 }
